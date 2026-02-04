@@ -2,9 +2,15 @@
    COLOR & FONT VARIABLES
    ========================================================================== */
 :root {
-    --primary-color: #357b70;
-    --secondary-color: #e0b354;
-    --primary-bg: blanchedalmond;
+    /* Old colors moved to reserve variables --- */
+    --reserve-primary: #357b70; 
+    --reserve-bg: blanchedalmond; 
+    
+    /* Set to standard Bootstrap/Neutral values --- */
+    --primary-color: #0d6efd;   /* Bootstrap Primary Blue */
+    --secondary-color: #6c757d; /* Bootstrap Secondary Gray */
+    --primary-bg: #f8f9fa;      /* Light Gray / Neutral background */
+
     --text-color: #1c4154;
     --link-color: #24496b;
     --font-main: "Lato", sans-serif;
@@ -13,7 +19,7 @@
 body {
     font-family: var(--font-main);
     color: var(--text-color);
-    background-color: #fcfcfc;
+    background-color: var(--primary-bg);
 }
 
 /* ==========================================================================
@@ -145,6 +151,24 @@ body {
     background-color: var(--primary-color);
     border-color: var(--primary-color);
     font-weight: 700;
+}
+
+/* Styling for the Case Study button */
+.btn-outline-info {
+    color: #1c4154;
+    border-color: #1c4154;
+    transition: all 0.3s ease;
+}
+
+.btn-outline-info:hover {
+    background-color: #1c4154;
+    color: #fff;
+    border-color: #1c4154;
+}
+
+/* Ensure dropdown button aligns with other buttons */
+.dropdown .btn {
+    height: 100%;
 }
 
 /* 6. Carousel Navigation */

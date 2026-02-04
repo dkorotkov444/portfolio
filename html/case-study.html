@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>REEL Case Study - Full Stack Portfolio</title>
+    <link rel="shortcut icon" href="../img/favicon-32x32.png" type="image/x-icon">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" type="text/css" href="../css/styles.css">
+
+    <style>
+        :root {
+            --primary: #1e40af;
+            --accent: #f59e0b;
+            --cyan: #00d4ff;
+            --dark: #0f172a;
+            --text: #1e293b;
+            --gray: #f1f5f9;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #cbd5e1;
+            color: var(--text);
+            margin: 0;
+            padding: 0;
+            line-height: 1.5;
+        }
+
+        /* Adjustment for the fixed/standard header */
+        .case-study-container {
+            padding-top: 50px;
+            padding-bottom: 50px;
+        }
+
+        .canvas {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            box-shadow: 0 0 50px rgba(0,0,0,0.2);
+        }
+
+        /* PRINT PROTECTION */
+        section {
+            padding: 35px 80px; 
+            border-bottom: 2px solid var(--gray);
+            break-inside: avoid;
+            page-break-inside: avoid;
+        }
+
+        h1, h2, h3 { font-family: 'Montserrat', sans-serif; margin-top: 0; margin-bottom: 10px; }
+
+        /* HERO SECTION */
+        header.case-study-hero {
+            background: linear-gradient(135deg, var(--dark) 0%, #1e3a8a 100%);
+            color: white;
+            text-align: center;
+            padding: 50px 40px; 
+            break-inside: avoid;
+        }
+        header.case-study-hero h1 { font-size: 3rem; margin-bottom: 5px; }
+        header.case-study-hero p { font-size: 1.3rem; opacity: 0.9; margin-bottom: 30px; }
+
+        /* FLEX LAYOUTS */
+        .flex-row { display: flex; gap: 40px; align-items: center; margin-top: 15px; }
+        .flex-text { flex: 1.3; }
+        .flex-img { flex: 0.7; text-align: center; }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 8px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+        }
+        .hero-img { width: 85%; }
+
+        /* TECH STACK CENTERED */
+        .blueprint-container {
+            background: var(--gray);
+            padding: 25px;
+            border-radius: 12px;
+            margin: 20px 0;
+        }
+        .tech-line {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            margin-top: 15px;
+            flex-wrap: wrap;
+        }
+        .tech-line img { height: 35px; box-shadow: none; border-radius: 0; }
+
+        /* SUCCESS BOX */
+        .retrospective {
+            background: var(--dark);
+            color: white;
+            padding: 30px 40px; 
+            border-radius: 15px;
+            margin-top: 20px; 
+            overflow: hidden;
+        }
+        .retrospective h3 { color: var(--cyan); margin-bottom: 10px; font-size: 1.5rem; }
+        .retrospective p { margin-bottom: 10px; font-size: 0.95rem; }
+        .retrospective p:last-child { margin-bottom: 0; }
+        .retrospective strong { color: var(--accent); }
+
+        @media print {
+            body { background: white; }
+            .canvas { box-shadow: none; width: 100%; }
+            header.case-study-hero, .retrospective, .blueprint-container { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+            section { padding: 30px 60px; border: none; }
+            .retrospective { margin-top: 15px; padding: 25px 35px; } 
+        }
+    </style>
+</head>
+<body>
+
+    <header class="page-header container-fluid">
+        <img src="../img/KA-logo.jfif" alt="Korotkov Advisory logo" class="page-header__item" style="width: 100px;">
+        <nav class="main-navigation page-header__item">
+            <ul role="menubar" class="navigation-list">
+                <li role="presentation"><a href="../index.html" role="menuitem" class="navigation-list__item">Home</a></li>
+                <li role="presentation"><a href="about.html" role="menuitem" class="navigation-list__item">About me</a></li>
+                <li role="presentation"><a href="work.html" role="menuitem" class="navigation-list__item navigation-list__item--active">My work</a></li>
+                <li role="presentation"><a href="contact.html" role="menuitem" class="navigation-list__item">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="case-study-container">
+        <div class="canvas">
+
+            <header class="case-study-hero">
+                <h1>REEL: The Anatomy of a Full-Stack Cinema Engine</h1>
+                <p>From Raw Data to a Polished User Experience</p>
+                <img src="../img/movie-view.png" alt="Hero Shot" class="hero-img">
+            </header>
+
+            <section>
+                <h2>📽️ The Mission: Beyond the Script</h2>
+                <p>While this project originated as a core requirement of the <strong>CareerFoundry Full-Stack Immersion course</strong>, I viewed it as an opportunity to demonstrate the full lifecycle of a professional product. I made a conscious branding decision to pivot to <strong>REEL</strong>, moving away from stock names to establish a unique identity for my portfolio.</p>
+                <p>The objective was to master the MERN stack (MongoDB, Express, React, and Node.js) to build a Single-Page Application (SPA) that was not just functional, but engaging, secure, and ready for real-world use.</p>
+
+                <div class="blueprint-container">
+                    <h3>🛠️ Technical Blueprint</h3>
+                    <p><strong>Role:</strong> Lead Full-Stack Developer (End-to-End).</p>
+                    <p><strong>Duration:</strong> 3 weeks of high-intensity development and strategic refactoring.</p>
+                    <p><strong>The Stack:</strong> MongoDB, Express, React, Node.js, Bootstrap, Parcel.</p>
+                    <p><strong>Cloud Deployment:</strong> Heroku (API) and Netlify (Client).</p>
+                    
+                    <div class="tech-line">
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mongodb/mongodb-original.svg" alt="MongoDB">
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/express/express-original.svg" alt="Express">
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg" alt="React">
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg" alt="Node.js">
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/heroku/heroku-original.svg" alt="Heroku">
+                        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/netlify/netlify-original.svg" alt="Netlify">
+                    </div>
+                </div>
+            </section>
+
+            <section>
+                <h2>🏗️ The Process: Engineering the Experience</h2>
+                <h3>Phase 1: Hardening and Clarifying the Foundation</h3>
+                <p>Before the first React component was written, I returned to the "engine room" to refactor the backend API. This wasn't just about functionality; I had two non-negotiable objectives:</p>
+                <p><strong>Security & Transparency:</strong> I implemented password hashing and "API response stripping" to ensure that the user’s sensitive data was never exposed in API responses.</p>
+                <p><strong>Maintainability:</strong> I refactored the existing codebase to ensure it was transparent and well-documented. By cleaning up the logic and structure, I ensured the API was scalable and easier for future developers to navigate.</p>
+                
+                <div style="text-align: center; margin-top: 25px;">
+                    <img src="../img/middleware-auth-code.png" alt="Engine Room Code" style="width: 80%;">
+                </div>
+            </section>
+
+            <section>
+                <h3>Phase 2: The Logic of Authentication</h3>
+                <p>The transition to the client-side required a modular UI built with React Function Components.</p>
+                <p><strong>The Technical Hurdle: The Persistence Puzzle</strong> A significant challenge involved managing the user's state during authentication. I faced a persistent issue where updating a username or password would occasionally trigger "false positive" logouts. This required a deep architectural dive into how React handles persistent tokens across the Login, Profile, and Main views. By re-engineering the authentication flow, I ensured a seamless user experience where the app stayed synchronized without unnecessary interruptions.</p>
+                <div style="text-align: center; margin-top: 25px;">
+                    <img src="../img/profile-view-code.png" alt="State Management Code" style="width: 75%;">
+                </div>
+            </section>
+
+            <section>
+                <div class="flex-row">
+                    <div class="flex-text">
+                        <h3>Phase 3: Enhancing User Engagement (UX Decisions)</h3>
+                        <p>While strictly adhering to wireframes, I made key design decisions to elevate the user experience:</p>
+                        <ul>
+                            <li><strong>The Favorites Carousel:</strong> In the Profile View, I implemented a fluid carousel for "Favorite Movies" to navigate curated collections interactively.</li>
+                            <li><strong>Similar Movies Carousel:</strong> In the Single Movie View, I added a carousel to display related films to encourage discovery.</li>
+                            <li><strong>Feature Trade-off:</strong> To ensure features were bulletproof within the timeline, I integrated actor data directly into Movie Cards.</li>
+                        </ul>
+                    </div>
+                    <div class="flex-img">
+                        <img src="../img/profile-view-iphone-vert.png" alt="Mobile Carousel View" style="max-height: 400px;">
+                    </div>
+                </div>
+            </section>
+
+            <section>
+                <h2>💻 Under the Hood: The Code</h2>
+                <p>The backend logic was built using <strong>MongoDB and Mongoose</strong> to create a flexible, document-oriented schema. I prioritized a robust data structure that could handle complex relationships between users and their favorite movies. To ensure reliability, I invested time in creating and testing RESTful APIs with Postman, verifying every endpoint before integration.</p>
+                <p>On the client-side, I took an atomic approach, <strong>building React components one by one</strong>. This modular strategy allowed me to isolate functionality and style, ensuring each piece - from the search bar to the carousels - was fully responsive and bug-free.</p>
+                <div style="text-align: center; margin-top: 25px;">
+                    <img src="../img/routes-auth.png" alt="API Routing Code" style="width: 75%;">
+                </div>
+            </section>
+
+            <section style="border-bottom: none;">
+                <h2>🏆 The Finale: A Solution That Performs</h2>
+                <div style="text-align: center; margin-bottom: 15px;">
+                    <img src="../img/main-view.png" alt="Main View Showcase" style="width: 85%;"> </div>
+
+                <div class="retrospective">
+                    <h3>Successes & Retrospective</h3>
+                    <p><strong>The Win:</strong> Successfully connecting the "Update User" function to the backend felt like the final piece of a puzzle clicking into place.</p>
+                    <p><strong>The Lesson:</strong> Security and maintainability aren't "extra" features - they are the foundation of professional software. Building the full stack allowed me to own the data flow from the database query to the UI interaction.</p>
+                    <p><strong>Future Steps:</strong> To further expand the REEL ecosystem, I plan to experiment with <strong>Angular</strong>, to consume the same API backend. Additionally, I aim to implement a dedicated "Actors" feature.</p>
+                    <p style="font-size: 0.8rem; opacity: 0.7; margin-top: 5px;">Credits: Movie data and imagery sourced from TMDB.</p>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <footer class="page-footer"> 
+        <p>Find me on</p>
+        <div class="social-media">
+            <a href="https://github.com/dkorotkov444/portfolio-website" target="_blank"><i class="bi bi-github"></i></a>
+            <a href="https://www.linkedin.com/in/dmitrikorotkov/" target="_blank"><i class="bi bi-linkedin"></i></a>
+        </div>
+        <a href="#" class="text-dark small text-decoration-none mt-3 d-block">Back to top</a>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
