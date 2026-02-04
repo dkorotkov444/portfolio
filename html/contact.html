@@ -2,101 +2,91 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Dmitri's Contact Details</title>
+    <title>Contact | Dmitri Korotkov</title>
     <link rel="shortcut icon" href="../img/favicon-32x32.png" type="image/x-icon">
-    <!-- Bootstrap CSS -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-VkzQbYl1eZq9VHtV6nRvWmvMRGsiE9z1FMvx6bMpiKFFitvolG/Gp2gbf28pQ5e0" crossorigin="anonymous">
-    <!-- Google Fonts: Lato -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;0,900;1,400;1,700;1,900&display=swap" rel="stylesheet">
-    <!-- Custom CSS (after Bootstrap for overrides) -->
     <link rel="stylesheet" type="text/css" href="../css/styles.css">
-    </head>
-    <body>
-        <!-- Bootstrap JS Bundle (with Popper) -->
-        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-ENjdO4Dr2bkBIFxQpeoA6VKHr8gk5t5l9gq8n6Y5r5E2l50TENEy9OFAm+1Qd8aK" crossorigin="anonymous"></script>
     <meta name="viewport" content="width=device-width, initial-scale=1">
 </head>
 <body>
 
-    <header class="page-header">
-        <img src="../img/KA-logo.jfif" alt="Korotkov Advisory logo" class="page-header__item">
+    <header class="page-header container-fluid">
+        <img src="../img/KA-logo.jfif" alt="Korotkov Advisory logo" class="page-header__item" style="width: 100px;">
         <nav class="main-navigation page-header__item">
             <ul role="menubar" class="navigation-list">
-                <!-- Links from header to sub-pages -->
-                <li role="presentation">
-                    <a href="../index.html" role="menuitem" class="navigation-list__item">Home</a>
-                </li>
-                <li role="presentation">
-                    <a href="about.html" role="menuitem" class="navigation-list__item">About me</a>
-                </li>
-                <li role="presentation">
-                    <a href="work.html" role="menuitem" class="navigation-list__item">My work</a>
-                </li>
-                <li role="presentation">
-                    <a href="contact.html" role="menuitem" class="navigation-list__item navigation-list__item--active">Contact</a>
-                </li>
+                <li role="presentation"><a href="../index.html" role="menuitem" class="navigation-list__item">Home</a></li>
+                <li role="presentation"><a href="about.html" role="menuitem" class="navigation-list__item">About me</a></li>
+                <li role="presentation"><a href="work.html" role="menuitem" class="navigation-list__item">My work</a></li>
+                <li role="presentation"><a href="contact.html" role="menuitem" class="navigation-list__item navigation-list__item--active">Contact</a></li>
             </ul>
         </nav>
     </header>
-    
-    <main>
-    <h1 class="contact-heading">How to contact me via conventional channels</h1>
 
-        <div class="address-block contact-block">
-            <h2>Dmitri Korotkov</h2>
-            c/o CareerFoundry GmbH
-            <br>Lohmühlenstraße 65
-            <br>12435 Berlin
-            <br>Deutschland
-        </div>
+    <main class="container py-5">
+        <section class="row justify-content-center">
+            <div class="col-lg-8 text-center mb-5">
+                <h1 class="display-5 fw-bold">How to contact me</h1>
+                <p class="lead">Reach out via the form below or through direct email.</p>
+            </div>
 
-        <div class="telephone-block contact-block">
-            <a href="tel:+493048492016">Tel: +49 30 4849 2016</a>
-        </div>
+            <div class="col-md-4 mb-5">
+                <div class="p-4 bg-light rounded shadow-sm h-100">
+                    <h2 class="h4 mb-4">Contact Info</h2>
+                    <div class="mb-4">
+                        <p class="mb-1 text-muted small text-uppercase fw-bold">Location</p>
+                        <p class="mb-0">
+                            Marbach am Neckar, Baden-Württemberg<br>
+                            Germany
+                        </p>
+                    </div>
+                    <div>
+                        <p class="mb-1 text-muted small text-uppercase fw-bold">Email</p>
+                        <a href="mailto:korotkovadvisory@gmail.com" class="text-primary text-decoration-none">korotkovadvisory@gmail.com</a>
+                    </div>
+                </div>
+            </div>
 
-        <div class="email-block contact-block">
-            <a href="mailto:korotkovadvisory@gmail.com" 
-                target="_blank" 
-                rel="noopener noreferrer">
-                Email: korotkovadvisory@gmail.com
-            </a>
-        </div>
-
-        <div class="message-form contact-block">
-            <h2>Contact me</h2>
-            <form action="#" method="post" id="contact-form">
-                <label class="standard-label" for="contact-email"> E-mail: </label>
-                <input type="email" id="contact-email" required> <br>
-                <label class="standard-label" for="telephone"> Telephone: </label>
-                <input type="tel" id="telephone" pattern="\d{4}[\-]\d{3}[\-]\d{4}"> <br>
-    <!--
-                <label class="standard-label" for="password">Password: </label>
-                <input type="password" id="password" pattern="\d{8}">
-                <br><br>
-    -->
-                <label class="standard-label" for="message"> Message: </label>
-                <textarea maxlength="200" id="message" required></textarea><br>
-                <input type="submit" value="Send message">
-            </form>
-        </div>
-
+            <div class="col-md-8">
+                <div class="p-4 bg-white border rounded shadow-sm">
+                    <h2 class="h4 mb-4">Send a Message</h2>
+                    <form action="https://formspree.io/f/korotkovadvisory@gmail.com" method="POST">
+                        <div class="mb-3">
+                            <label for="email" class="form-label">Your Email Address</label>
+                            <input type="email" name="email" id="email" class="form-control" placeholder="name@example.com" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="subject" class="form-label">Subject</label>
+                            <input type="text" name="subject" id="subject" class="form-control">
+                        </div>
+                        <div class="mb-3">
+                            <label for="message" class="form-label">Message</label>
+                            <textarea name="message" id="message" rows="6" class="form-control" required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100 py-2">Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </section>
     </main>
 
     <footer class="page-footer"> 
-        <p>Find me on</p>
-        <div class="social-media">
-        <!--   GitHub Link -->
-        <a href="https://github.com/dkorotkov444/portfolio-website" target="_blank"><img src="../img/github-58.svg" alt="GitHub logo"></a>
-        <!--   LinkedIn Link -->
-        <a href="https://www.linkedin.com/in/dmitrikorotkov/" target="_blank"><img src="../img/LI-In-Bug-32x32.png" alt="LinkedIn logo"></a>
+        <p class="mb-2">Find me on</p>
+        <div class="social-media mb-3">
+            <a href="https://github.com/dkorotkov444/portfolio" target="_blank" rel="noopener noreferrer">
+                <i class="bi bi-github"></i>
+            </a>
+            <a href="https://www.linkedin.com/in/dmitrikorotkov/" target="_blank" rel="noopener noreferrer">
+                <i class="bi bi-linkedin"></i>
+            </a>
         </div>
-        <br><br>
-        <a href="#">Back to top</a>
+        <a href="#" class="text-dark small text-decoration-none">Back to top</a>
     </footer>
 
-    <script src="../js/tota11y.min.js"></script>
-
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../js/site.js"></script>
 </body>
 </html>
