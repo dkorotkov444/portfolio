@@ -2,30 +2,27 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Dmitri's Portfolio</title>
+    <title>Dmitri Korotkov | Portfolio</title>
     <link rel="shortcut icon" href="img/favicon-32x32.png" type="image/x-icon">
-    <link rel="stylesheet" type="text/css" href="https://cdnjs.cloudflare.com/ajax/libs/normalize/8.0.1/normalize.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;0,900;1,400;1,700;1,900&display=swap" rel="stylesheet">
-    <link rel="stylesheet" type="text/css" href="css/style.production.css">
+    <link rel="stylesheet" type="text/css" href="css/styles.css">
     <meta name="viewport" content="width=device-width, initial-scale=1">
 </head>
 <body>
 
-    <header class="page-header">
-        <img src="img/KA-logo.jfif" alt="Korotkov Advisory logo" class="page-header__item">
+    <header class="page-header container-fluid">
+        <img src="img/KA-logo.jfif" alt="Korotkov Advisory logo" class="page-header__item" style="width: 100px;">
         <nav class="main-navigation page-header__item">
             <ul role="menubar" class="navigation-list">
-                <!-- Links from header to sub-pages -->
                 <li role="presentation">
                     <a href="index.html" role="menuitem" class="navigation-list__item navigation-list__item--active">Home</a>
                 </li>
-                <!--    ABOUT ME LINK DISABLED
                 <li role="presentation">
                     <a href="html/about.html" role="menuitem" class="navigation-list__item">About me</a>
                 </li>
-                -->
                 <li role="presentation">
                     <a href="html/work.html" role="menuitem" class="navigation-list__item">My work</a>
                 </li>
@@ -36,90 +33,82 @@
         </nav>
     </header>
 
-    <main>
-
-        <div class="profile">
-            <img src="img/portrait_m.jpg" class="profile__portrait" alt="Dmitri's Portrait"> 
+    <main class="container py-5">
+        <div class="profile text-center mb-5">
+            <img src="img/portrait_m.jpg" class="profile__portrait img-fluid rounded-circle mb-4" alt="Dmitri's Portrait" style="width: 250px;"> 
             <h1>Hello, I'm Dmitri Korotkov</h1>
-            <p>
-                Full Stack Developer from Stuttgart, Germany, specializing in building scalable web and mobile applications. 
-                Experienced in designing and developing production-ready applications using modern JavaScript frameworks and cloud technologies.
-            </p>
+            <p class="lead mb-2">I am a Full Stack Developer from Stuttgart, Germany.</p>
+            <p class="lead">I build scalable web and mobile applications using modern technologies and best practices.</p>
         </div>
 
-        <!-- Skills Section -->
         <section class="skills-section">
-            <h2>Core Skills & Expertise</h2>
+            <h2 class="text-center mb-5">Core Skills & Expertise</h2>
             
-            <div class="skills-grid">
-                <div class="skill-category">
-                    <h3>Backend Development</h3>
-                    <p>Creating robust APIs and server-side logic with Node.js and modern database solutions.</p>
-                    <ul class="skill-list">
-                        <li>Node.js & Express.js</li>
-                        <li>MongoDB & Mongoose</li>
-                        <li>PostgreSQL</li>
-                        <li>REST API design</li>
-                        <li>Authentication & Security (JWT, bcrypt)</li>
-                        <li>Secrets Management & IAM (Vault, Keycloak)</li>
-                        <li>Firebase (Firestore, Storage, Auth)</li>
-                    </ul>
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-3">
+                    <div class="skill-category h-100 p-4 shadow-sm rounded border-top border-primary border-4 bg-white">
+                        <h3>Backend Development</h3>
+                        <p>Architecting robust server-side logic and efficient database schemas.</p>
+                        <ul class="skill-list">
+                            <li>Node.js & Express</li>
+                            <li>RESTful API design</li>
+                            <li>Authentication (JWT, OAuth)</li>
+                            <li>SQL & NoSQL: MongoDB, Mongoose, PostgreSQL, MySQL</li>
+                            <li>Secrets Management & IAM (Vault, Keycloak)</li>
+                            <li>Firebase (Firestore, Storage, Auth)</li>
+                            <li>Unit & Integration testing (Jest, Supertest)</li>
+                        </ul>
+                    </div>
                 </div>
 
-                <div class="skill-category">
-                    <h3>Frontend Development</h3>
-                    <p>Building responsive, accessible user interfaces with modern frameworks and best practices.</p>
-                    <ul class="skill-list">
-                        <li>React & React Native</li>
-                        <li>Angular 21, Angular Material</li>
-                        <li>JavaScript (ES6+) & TypeScript</li>
-                        <li>HTML5 & CSS3 & SCSS</li>
-                        <li>RxJS</li>
-                        <li>Testing (Jest, React Testing Library)</li>
-                        <li>Progressive Web Apps (PWA)</li>
-                        <li>Vite & build tools</li>
-                    </ul>
+                <div class="col-md-6 col-lg-3">
+                    <div class="skill-category h-100 p-4 shadow-sm rounded border-top border-primary border-4 bg-white">
+                        <h3>Frontend Development</h3>
+                        <p>Creating responsive, performant, and accessible user interfaces.</p>
+                        <ul class="skill-list">
+                            <li>React & Angular frameworks</li>
+                            <li>JavaScript (ES6+) & TypeScript</li>
+                            <li>HTML, Modern CSS (SCSS) & Bootstrap</li>
+                            <li>RxJS (Reactive programming for Angular)</li>
+                            <li>Testing (Jest, React Testing Library)</li>
+                            <li>Vite & build tools</li>
+                            <li>PWA (Progressive Web Apps) & Accessibility (WCAG)</li>
+                        </ul>
+                    </div>
                 </div>
 
-                <div class="skill-category">
-                    <h3>Mobile Development</h3>
-                    <p>Developing cross-platform mobile applications with React Native and Expo.</p>
-                    <ul class="skill-list">
-                        <li>React Native & Expo</li>
-                        <li>Mobile UI/UX design</li>
-                        <li>Location & media handling</li>
-                        <li>Offline-first architecture</li>
-                        <li>Accessibility (screen reader support)</li>
-                    </ul>
+                <div class="col-md-6 col-lg-3">
+                    <div class="skill-category h-100 p-4 shadow-sm rounded border-top border-primary border-4 bg-white">
+                        <h3>Mobile App Dev</h3>
+                        <p>Building cross-platform mobile experiences with native performance.</p>
+                        <ul class="skill-list">
+                            <li>React Native & Expo</li>
+                            <li>Mobile UI/UX: Material Design principles</li>
+                            <li>Location & Media Handling</li>
+                            <li>Offline-first Architecture (AsyncStorage, SQLite)</li>
+                            <li>Accessibility (screen reader support)</li>
+                        </ul>
+                    </div>
                 </div>
 
-                <div class="skill-category">
-                    <h3>Additional Technologies</h3>
-                    <p>Enterprise and database languages with real-world business application experience.</p>
-                    <ul class="skill-list">
-                        <li>SQL</li>
-                        <li>ABAP</li>
-                        <li>Documentation tools: JSDoc, TypeDoc</li>
-                    </ul>
+                <div class="col-md-6 col-lg-3">
+                    <div class="skill-category h-100 p-4 shadow-sm rounded border-top border-primary border-4 bg-white">
+                        <h3>Additional Technologies</h3>
+                        <p>Enterprise and database languages with real-world business application experience.</p>
+                        <ul class="skill-list">
+                            <li>SQL & ABAP</li>
+                            <li>Git Version Control</li>
+                            <li>Agile Methodologies (Scrum, Kanban)</li>
+                            <li>Collaboration: Jira, Confluence, Trello, Monday</li>
+                            <li>API Testing: Postman</li>
+                            <li>Documentation tools: JSDoc, TypeDoc</li>
+                        </ul>
+                    </div>
                 </div>
             </div>
         </section>
-
     </main>
 
     <footer class="page-footer"> 
         <p>Find me on</p>
         <div class="social-media">
-        <!--   GitHub Link -->
-            <a href="https://github.com/dkorotkov444/portfolio-website" target="_blank"><img src="img/github-58.svg" alt="GitHub logo"></a>
-            <!--   LinkedIn Link -->
-            <a href="https://www.linkedin.com/in/dmitrikorotkov/" target="_blank"><img src="img/LI-In-Bug-32x32.png" alt="LinkedIn logo"></a>
-        </div>
-        <br><br>
-        <a href="#">Back to top</a>
-    </footer>
-
-    <script src="js/tota11y.min.js"></script>
-
-</body>
-</html>

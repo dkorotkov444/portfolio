@@ -4,7 +4,8 @@ This repository contains a small personal portfolio website (static HTML/CSS/JS)
 
 Summary
 -------
-- Purpose: a lightweight, static portfolio with pages for Home, About, Work (projects) and Contact.
+- Purpose: a lightweight, static portfolio with pages for Home, About, Work (projects), Resume download and Contact. Optionally - professional interests, blog, testimonials etc.
+- Legally mandatory - Impressum. This legal disclosure should include  name (or the name of the business), registered address, contact information (phone, email, homepage), and any state-issued number such as VAT ID license or trade registry number.
 - Tech: plain HTML, CSS and a small amount of vanilla JavaScript (no framework required).
 
 Key files and folders
