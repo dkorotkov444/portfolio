@@ -1,4 +1,6 @@
-/* Color and Font Variables */
+/* ==========================================================================
+   COLOR & FONT VARIABLES
+   ========================================================================== */
 :root {
     --primary-color: #357b70;
     --secondary-color: #e0b354;
@@ -14,7 +16,9 @@ body {
     background-color: #fcfcfc;
 }
 
-/* Header & Navigation */
+/* ==========================================================================
+   HEADER & NAVIGATION
+   ========================================================================== */
 .page-header {
     display: flex;
     justify-content: space-between;
@@ -45,47 +49,116 @@ body {
     border-bottom: 3px solid var(--primary-color);
 }
 
-/* Profile Section */
-.profile__portrait {
-    width: 250px;
-    border: 5px solid white;
-    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+/* ==========================================================================
+   PROJECT CARDS - 10% Wider & Balanced Proportions
+   ========================================================================== */
+
+/* 1. Layout & Spacing */
+.gx-wide {
+    --bs-gutter-x: 6rem; /* Reduced gutter allows cards to grow 10% wider */
 }
 
-/* Skills Grid Styling */
-.skill-category {
-    transition: transform 0.2s ease-in-out;
+.px-custom {
+    padding-left: 5rem !important; 
+    padding-right: 5rem !important;
 }
 
-.skill-category:hover {
-    transform: translateY(-5px);
+/* 2. Card Structure */
+.project-card {
+    border: none;
+    border-radius: 16px;
+    background-color: #fff;
+    transition: all 0.5s cubic-bezier(0.165, 0.84, 0.44, 1);
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    width: 100%;
 }
 
-.skill-list {
-    padding-left: 1.2rem;
-    margin-top: 15px;
+.project-card:hover {
+    transform: translateY(-12px);
+    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.12) !important;
 }
 
-.skill-list li {
-    margin-bottom: 5px;
+.project-card .card-body {
+    padding: 1.75rem !important; /* Slightly more internal room */
 }
 
-/* CTA Section Styling */
-.btn-outline-primary {
-    border-width: 2px;
+/* 3. Image/Screenshot */
+.project-thumbnail {
+    cursor: zoom-in;
+    object-fit: cover;
+    background: #f8f9fa;
+    height: 320px; /* Balanced height for tall screen profiles */
+    width: 100%;
+    border-bottom: 1px solid #eee;
+    transition: opacity 0.3s ease;
+}
+
+.project-thumbnail:hover {
+    opacity: 0.9;
+}
+
+/* 4. Tech Stack Block */
+.project-card__tech-block {
+    margin-top: 1.25rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-content: flex-start; /* Keeps buttons anchored to top */
+    align-items: flex-start;   /* Prevents buttons from growing tall */
+    gap: 8px 10px;             /* Standard horizontal/vertical spacing */
+    flex-grow: 1;              /* Allows the block to occupy space without stretching content */
+}
+
+.tech-badge {
+    display: inline-block;
+    background-color: #f0f4f8;
+    color: #1c4154;
+    padding: 6px 12px;
+    border-radius: 4px;
+    font-size: 0.8rem;
     font-weight: 700;
-    transition: all 0.3s ease;
+    border: 1px solid #d1d9e0;
+    white-space: nowrap;
 }
 
-.btn-outline-primary:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 4px 12px rgba(0, 123, 255, 0.2);
+.tech-badge:hover {
+    background-color: var(--primary-color);
+    color: #fff;
+    border-color: var(--primary-color);
 }
 
-/* --- Footer & Social Media --- */
+/* 5. Typography & Buttons */
+.project-card .card-title {
+    font-weight: 900;
+    color: var(--text-color);
+    margin-bottom: 0.75rem;
+}
+
+.project-card .card-text {
+    line-height: 1.6;
+    color: #444;
+}
+
+.btn-primary {
+    background-color: var(--primary-color);
+    border-color: var(--primary-color);
+    font-weight: 700;
+}
+
+/* 6. Carousel Navigation */
+.carousel-control-prev,
+.carousel-control-next {
+    width: 5%;
+}
+
+/* ==========================================================================
+   FOOTER & SOCIAL MEDIA
+   ========================================================================== */
 .page-footer {
     text-align: center;
-    padding: 3rem 1rem; /* Balanced padding for a cleaner look */
+    padding: 3rem 1rem;
     background: var(--primary-bg);
     margin-top: 4rem;
     display: flex;
@@ -96,11 +169,11 @@ body {
 .page-footer p {
     font-weight: 700;
     color: var(--text-color);
-    margin-bottom: 0.75rem; /* Controlled gap below "Find me on" */
+    margin-bottom: 0.75rem;
 }
 
 .social-media {
-    margin-bottom: 1.5rem; /* Controlled gap above "Back to top" */
+    margin-bottom: 1.5rem;
 }
 
 .social-media a {
@@ -115,15 +188,14 @@ body {
     transition: transform 0.2s ease, color 0.2s ease;
 }
 
-/* Specific Brand Hover Effects */
 .social-media a:hover i.bi-github {
     transform: scale(1.1);
-    color: #000000; /* Solid Black */
+    color: #000000;
 }
 
 .social-media a:hover i.bi-linkedin {
     transform: scale(1.1);
-    color: #0077b5; /* Official LinkedIn Blue */
+    color: #0077b5;
 }
 
 .page-footer a.text-dark {

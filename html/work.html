@@ -2,91 +2,141 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Work</title>
+    <title>My Work | Dmitri Korotkov</title>
     <link rel="shortcut icon" href="../img/favicon-32x32.png" type="image/x-icon">
-    <!-- Bootstrap CSS -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-VkzQbYl1eZq9VHtV6nRvWmvMRGsiE9z1FMvx6bMpiKFFitvolG/Gp2gbf28pQ5e0" crossorigin="anonymous">
-    <!-- Google Fonts: Lato -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;0,900;1,400;1,700;1,900&display=swap" rel="stylesheet">
-    <!-- Custom CSS (after Bootstrap for overrides) -->
     <link rel="stylesheet" type="text/css" href="../css/styles.css">
-    <!-- Bootstrap JS Bundle (with Popper) -->
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-ENjdO4Dr2bkBIFxQpeoA6VKHr8gk5t5l9gq8n6Y5r5E2l50TENEy9OFAm+1Qd8aK" crossorigin="anonymous"></script>
     <meta name="viewport" content="width=device-width, initial-scale=1">
 </head>
 <body>
 
-    <header class="page-header">
-        <img src="../img/KA-logo.jfif" alt="Korotkov Advisory logo" class="page-header__item">
+    <header class="page-header container-fluid">
+        <img src="../img/KA-logo.jfif" alt="Korotkov Advisory logo" class="page-header__item" style="width: 100px;">
         <nav class="main-navigation page-header__item">
             <ul role="menubar" class="navigation-list">
-                <!-- Links from header to sub-pages -->
-                <li role="presentation">
-                    <a href="../index.html" role="menuitem" class="navigation-list__item">Home</a>
-                </li>
-                <li role="presentation">
-                    <a href="about.html" role="menuitem" class="navigation-list__item">About me</a>
-                </li>
-                <li role="presentation">
-                    <a href="work.html" role="menuitem" class="navigation-list__item navigation-list__item--active">My work</a>
-                </li>
-                <li role="presentation">
-                    <a href="contact.html" role="menuitem" class="navigation-list__item">Contact</a>
-                </li>
+                <li role="presentation"><a href="../index.html" role="menuitem" class="navigation-list__item">Home</a></li>
+                <li role="presentation"><a href="about.html" role="menuitem" class="navigation-list__item">About me</a></li>
+                <li role="presentation"><a href="work.html" role="menuitem" class="navigation-list__item navigation-list__item--active">My work</a></li>
+                <li role="presentation"><a href="contact.html" role="menuitem" class="navigation-list__item">Contact</a></li>
             </ul>
         </nav>
     </header>
 
-    <!--    Main content    -->
-    <section id="maincontent" class="container py-5">
-        <h1 class="text-center mb-5">My training development projects</h1>
-    
-        <div id="projectCarousel" class="carousel slide shadow-lg rounded overflow-hidden" data-bs-ride="false">
-            <div class="carousel-indicators">
-                <button type="button" data-bs-target="#projectCarousel" data-bs-slide-to="0" class="active" aria-current="true"></button>
-                <button type="button" data-bs-target="#projectCarousel" data-bs-slide-to="1"></button>
-                <button type="button" data-bs-target="#projectCarousel" data-bs-slide-to="2"></button>
-                <button type="button" data-bs-target="#projectCarousel" data-bs-slide-to="3"></button>
-                <button type="button" data-bs-target="#projectCarousel" data-bs-slide-to="4"></button>
-            </div>
-            
+    <main class="container py-5">
+        <h1 class="text-center mb-5 fw-bold">Training Development Projects</h1>
+
+        <div id="projectCarousel" class="carousel carousel-dark slide" data-bs-ride="false">
             <div class="carousel-inner">
+                
                 <div class="carousel-item active">
-                    <div class="row g-0 bg-white">
-                        <div class="col-md-6">
-                            <img src="../img/reel-screenshot-2.png" class="d-block w-100 h-100 object-fit-cover" alt="REEL Movie App" data-bs-toggle="modal" data-bs-target="#imageModal" data-bs-img="../img/reel-screenshot-2.png" style="cursor: zoom-in;">
+                    <div class="row gx-wide px-custom justify-content-center">
+                        <div class="col-md-5">
+                            <article class="card h-100 shadow-sm project-card">
+                                <img src="../img/reel-screenshot-2.png" class="card-img-top project-thumbnail" alt="REEL Movie App" data-bs-toggle="modal" data-bs-target="#imageModal" data-bs-img="../img/reel-screenshot-2.png" data-bs-title="REEL Movie App (React/Node.js)">
+                                <div class="card-body d-flex flex-column">
+                                    <h3 class="h4 card-title">REEL Movie App (React/Node.js)</h3>
+                                    <p class="card-text">REEL Movie App is a full‑stack movie discovery application — a React front end consuming an Express + MongoDB REST API — that lets users browse, search, view details and save favorite movies.</p>
+                                    <p class="card-text mb-3"><strong>Objective:</strong> Demonstrate a production‑like full‑stack workflow by building an interactive, responsive UI backed by a secure REST API with JWT user authentication and persistent favorite lists.</p>
+                                    <div class="project-card__tech-block mb-4">
+                                        <span class="tech-badge">React</span> <span class="tech-badge">Node.js</span> <span class="tech-badge">Express</span> <span class="tech-badge">MongoDB</span> <span class="tech-badge">Mongoose</span> <span class="tech-badge">Passport (JWT)</span> <span class="tech-badge">bcrypt</span> <span class="tech-badge">TMDB API</span> <span class="tech-badge">express-validator</span> <span class="tech-badge">HTML/CSS</span>
+                                    </div>
+                                    <div class="mt-auto d-flex gap-2">
+                                        <a href="https://reel-movies.netlify.app/" class="btn btn-primary flex-grow-1" target="_blank">Live demo</a>
+                                        <a href="https://github.com/dkorotkov444/reel-client" class="btn btn-outline-secondary" target="_blank">Frontend</a>
+                                        <a href="https://github.com/dkorotkov444/movie-api" class="btn btn-outline-secondary" target="_blank">Backend</a>
+                                    </div>
+                                </div>
+                            </article>
                         </div>
-                        <div class="col-md-6 p-4 d-flex flex-column">
-                            <h3>REEL Movie App (React/Node.js)</h3>
-                            <p>Full-stack movie discovery application with a secure REST API and JWT authentication.</p>
-                            <div class="mt-auto">
-                                <a href="https://reel-movies.netlify.app/" class="btn btn-primary" target="_blank">Live demo</a>
-                                <a href="https://github.com/dkorotkov444/reel-client" class="btn btn-outline-secondary" target="_blank">Frontend</a>
-                                <a href="https://github.com/dkorotkov444/movie-api" class="btn btn-outline-secondary" target="_blank">Backend</a>
-                            </div>
+
+                        <div class="col-md-5">
+                            <article class="card h-100 shadow-sm project-card">
+                                <img src="../img/meet-screenshot.png" class="card-img-top project-thumbnail" alt="Meet Event Finder" data-bs-toggle="modal" data-bs-target="#imageModal" data-bs-img="../img/meet-screenshot.png" data-bs-title="Meet Event Finder">
+                                <div class="card-body d-flex flex-column">
+                                    <h3 class="h4 card-title">Meet Event Finder</h3>
+                                    <p class="card-text">Meet is a serverless progressive web app (PWA) built with React and Vite that helps users discover upcoming events across multiple cities, view details, and install the app for offline use.</p>
+                                    <p class="card-text mb-3"><strong>Objective:</strong> Demonstrate PWA features, TDD practices, and secure Google OAuth integration to fetch calendar events.</p>
+                                    <div class="project-card__tech-block mb-4">
+                                        <span class="tech-badge">React</span> <span class="tech-badge">Vite</span> <span class="tech-badge">JavaScript</span> <span class="tech-badge">PWA / Service Worker</span> <span class="tech-badge">Google Calendar API</span> <span class="tech-badge">AWS Lambda</span> <span class="tech-badge">Jest</span> <span class="tech-badge">React Testing Library</span>
+                                    </div>
+                                    <div class="mt-auto d-flex gap-2">
+                                        <a href="https://meet-xi-blush.vercel.app" class="btn btn-primary flex-grow-1" target="_blank">Live demo</a>
+                                        <a href="https://github.com/dkorotkov444/meet" class="btn btn-outline-secondary" target="_blank">Source (GitHub)</a>
+                                    </div>
+                                </div>
+                            </article>
                         </div>
                     </div>
                 </div>
-    
+
                 <div class="carousel-item">
-                    <div class="row g-0 bg-white">
-                        <div class="col-md-6">
-                            <img src="../img/chat-screenshot.png" class="d-block w-100 h-100 object-fit-cover" alt="Chat Demo App">
+                    <div class="row gx-wide px-custom justify-content-center">
+                        <div class="col-md-5">
+                            <article class="card h-100 shadow-sm project-card">
+                                <img src="../img/kino-screenshot.png" class="card-img-top project-thumbnail" alt="KINO Movie App" data-bs-toggle="modal" data-bs-target="#imageModal" data-bs-img="../img/kino-screenshot.png" data-bs-title="KINO Movie App (Angular)">
+                                <div class="card-body d-flex flex-column">
+                                    <h3 class="h4 card-title">KINO Movie App (Angular)</h3>
+                                    <p class="card-text">KINO Movie App is a modern Angular 21 client for browsing and managing movies using the REEL Movie API. It features JWT authentication, Material Design UI, and a clean service-oriented architecture.</p>
+                                    <p class="card-text mb-3"><strong>Objective:</strong> Demonstrate a scalable, modern Angular workflow with standalone components, SSR, and robust error handling for a seamless movie discovery experience.</p>
+                                    <div class="project-card__tech-block mb-4">
+                                        <span class="tech-badge">Angular 21</span> <span class="tech-badge">TypeScript</span> <span class="tech-badge">RxJS</span> <span class="tech-badge">Angular Material</span> <span class="tech-badge">Standalone Components</span> <span class="tech-badge">JWT Auth</span> <span class="tech-badge">SSR</span> <span class="tech-badge">SCSS</span>
+                                    </div>
+                                    <div class="mt-auto d-flex gap-2">
+                                        <a href="https://dkorotkov444.github.io/kino-client/welcome" class="btn btn-primary flex-grow-1" target="_blank">Live demo</a>
+                                        <a href="https://github.com/dkorotkov444/kino-client" class="btn btn-outline-secondary" target="_blank">Source (GitHub)</a>
+                                    </div>
+                                </div>
+                            </article>
                         </div>
-                        <div class="col-md-6 p-4 d-flex flex-column">
-                            <h3>Chat Demo App (React Native)</h3>
-                            <p>Mobile chat application with real-time messaging via Firebase and offline persistence.</p>
-                            <div class="mt-auto">
-                                <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#videoModal" data-bs-video="../img/chat-demo-record-5.3.webm">Play Demo Video</button>
-                                <a href="https://github.com/dkorotkov444/chat-demo" class="btn btn-outline-secondary" target="_blank">Source Code</a>
-                            </div>
+
+                        <div class="col-md-5">
+                            <article class="card h-100 shadow-sm project-card">
+                                <img src="../img/chat-screenshot.png" class="card-img-top project-thumbnail" alt="Chat Demo App" data-bs-toggle="modal" data-bs-target="#imageModal" data-bs-img="../img/chat-screenshot.png" data-bs-title="Chat Demo App">
+                                <div class="card-body d-flex flex-column">
+                                    <h3 class="h4 card-title">Chat Demo App</h3>
+                                    <p class="card-text">A mobile chat application built with React Native and Expo that provides a chat interface with support for sending images and sharing location data via Google Firebase/Firestore.</p>
+                                    <p class="card-text mb-3"><strong>Objective:</strong> Build a mobile app demonstrating real-time messaging, Firebase integration, media sharing, offline persistence, and screen reader compatibility.</p>
+                                    <div class="project-card__tech-block mb-4">
+                                        <span class="tech-badge">React Native</span> <span class="tech-badge">Expo</span> <span class="tech-badge">Firebase (Firestore/Storage)</span> <span class="tech-badge">Gifted Chat</span> <span class="tech-badge">React Navigation</span> <span class="tech-badge">AsyncStorage</span> <span class="tech-badge">Expo Image Picker</span> <span class="tech-badge">Expo Location</span> <span class="tech-badge">Maps</span> <span class="tech-badge">NetInfo</span> <span class="tech-badge">Action Sheet</span>
+                                    </div>
+                                    <div class="mt-auto d-flex gap-2">
+                                        <button class="btn btn-primary flex-grow-1" data-bs-toggle="modal" data-bs-target="#videoModal" data-bs-video="../img/chat-demo-record-5.3.webm">Demo video</button>
+                                        <a href="https://github.com/dkorotkov444/chat-demo" class="btn btn-outline-secondary" target="_blank">Source (GitHub)</a>
+                                    </div>
+                                </div>
+                            </article>
                         </div>
                     </div>
                 </div>
+
+                <div class="carousel-item">
+                    <div class="row gx-wide px-custom justify-content-center">
+                        <div class="col-md-5">
+                            <article class="card h-100 shadow-sm project-card">
+                                <img src="../img/pokedex-screenshot.png" class="card-img-top project-thumbnail" alt="Pokedex" data-bs-toggle="modal" data-bs-target="#imageModal" data-bs-img="../img/pokedex-screenshot.png" data-bs-title="Pokedex">
+                                <div class="card-body d-flex flex-column">
+                                    <h3 class="h4 card-title">Pokedex</h3>
+                                    <p class="card-text">A small static front-end app that fetches data from the public PokéAPI and displays a paginated list of Pokémon with a details modal and basic navigation.</p>
+                                    <p class="card-text mb-3"><strong>Objective:</strong> Provide a lightweight, dependency-free UI that demonstrates API consumption, modals, and pagination while remaining easy to run without a build system.</p>
+                                    <div class="project-card__tech-block mb-4">
+                                        <span class="tech-badge">Vanilla JavaScript</span> <span class="tech-badge">Bootstrap 5</span> <span class="tech-badge">PokéAPI</span> <span class="tech-badge">Fetch API</span> <span class="tech-badge">Promises</span> <span class="tech-badge">HTML/CSS</span>
+                                    </div>
+                                    <div class="mt-auto d-flex gap-2">
+                                        <a href="https://dkorotkov444.github.io/pokedex/" class="btn btn-primary flex-grow-1" target="_blank">Live demo</a>
+                                        <a href="https://github.com/dkorotkov444/pokedex" class="btn btn-outline-secondary" target="_blank">Source (GitHub)</a>
+                                    </div>
+                                </div>
+                            </article>
+                        </div>
+                        <div class="col-md-5"></div>
+                    </div>
                 </div>
-    
+            </div>
+
             <button class="carousel-control-prev" type="button" data-bs-target="#projectCarousel" data-bs-slide="prev">
                 <span class="carousel-control-prev-icon" aria-hidden="true"></span>
                 <span class="visually-hidden">Previous</span>
@@ -96,21 +146,27 @@
                 <span class="visually-hidden">Next</span>
             </button>
         </div>
-    </section>
-    
+    </main>
+
     <div class="modal fade" id="imageModal" tabindex="-1" aria-hidden="true">
-        <div class="modal-dialog modal-xl">
-            <div class="modal-content">
-                <div class="modal-body p-0">
-                    <img src="" id="modalImageTarget" class="img-fluid w-100">
+        <div class="modal-dialog modal-xl modal-dialog-centered">
+            <div class="modal-content bg-transparent border-0">
+                <div class="modal-header border-0 pb-0 justify-content-end">
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body p-0 text-center">
+                    <img src="" id="modalImageTarget" class="img-fluid rounded shadow-lg" alt="Preview">
                 </div>
             </div>
         </div>
     </div>
-    
+
     <div class="modal fade" id="videoModal" tabindex="-1" aria-hidden="true">
-        <div class="modal-dialog modal-lg">
-            <div class="modal-content bg-dark">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content bg-dark border-0">
+                <div class="modal-header border-0 pb-0 justify-content-end">
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
                 <div class="modal-body p-0">
                     <video id="modalVideoTarget" width="100%" controls>
                         <source src="" type="video/webm">
@@ -120,5 +176,40 @@
         </div>
     </div>
 
+    <footer class="page-footer"> 
+        <p>Find me on</p>
+        <div class="social-media">
+            <a href="https://github.com/dkorotkov444/portfolio-website" target="_blank"><i class="bi bi-github"></i></a>
+            <a href="https://www.linkedin.com/in/dmitrikorotkov/" target="_blank"><i class="bi bi-linkedin"></i></a>
+        </div>
+        <a href="#" class="text-dark small text-decoration-none mt-3 d-block">Back to top</a>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        // Image Modal Logic
+        const imageModal = document.getElementById('imageModal');
+        imageModal.addEventListener('show.bs.modal', function (event) {
+            const button = event.relatedTarget;
+            const imgSrc = button.getAttribute('data-bs-img');
+            imageModal.querySelector('#modalImageTarget').src = imgSrc;
+        });
+
+        // Video Modal Logic
+        const videoModal = document.getElementById('videoModal');
+        videoModal.addEventListener('show.bs.modal', function (event) {
+            const button = event.relatedTarget;
+            const videoSrc = button.getAttribute('data-bs-video');
+            const videoPlayer = videoModal.querySelector('#modalVideoTarget');
+            videoPlayer.querySelector('source').src = videoSrc;
+            videoPlayer.load();
+            videoPlayer.play();
+        });
+
+        videoModal.addEventListener('hide.bs.modal', function () {
+            document.getElementById('modalVideoTarget').pause();
+        });
+    </script>
 </body>
 </html>
