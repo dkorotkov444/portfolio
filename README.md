@@ -1,61 +1,109 @@
-# portfolio-website
 
-This repository contains a small personal portfolio website (static HTML/CSS/JS) used to showcase training and development projects.
+# Dmitri Korotkov Portfolio Website
 
-Summary
--------
-- Purpose: a lightweight, static portfolio with pages for Home, About, Work (projects), Resume download and Contact. Optionally - professional interests, blog, testimonials etc.
-- Legally mandatory - Impressum. This legal disclosure should include  name (or the name of the business), registered address, contact information (phone, email, homepage), and any state-issued number such as VAT ID license or trade registry number.
-- Tech: plain HTML, CSS and a small amount of vanilla JavaScript (no framework required).
+This repository contains a static, responsive portfolio website for Dmitri Korotkov, built with HTML, CSS, and JavaScript. It showcases full stack, frontend, and mobile development projects, and provides professional background, downloadable resources, and contact information.
 
-Key files and folders
----------------------
-- `index.html` (home page at root), `html/about.html`, `html/work.html`, `html/contact.html` — main pages (about, work, contact now in html/ directory).
-- `css/style.production.css` — production-ready stylesheet (autoprefixed build output). This file is loaded by the pages.
-- `css/styles.css` — human-editable source stylesheet (contains CSS variables and easier-to-edit rules). Keep this as the source of truth while developing.
-- `js/site.js` — small site scripts (modal lightbox, a11y helpers).
-- `js/tota11y.min.js` — accessibility helper included on the pages (optional developer tool).
-- `img/` — images and screenshots used on the site.
+## Features
 
-Current state
--------------
-- The `index.html` home page includes a comprehensive skills section organized into four categories: Backend Development, Frontend Development, Mobile Development, and Additional Technologies. The skills grid uses CSS Grid with responsive layouts (1 column on mobile to 4 columns on XL screens at 1400px+).
-- The `work.html` page contains five project cards (REEL Movie App (React), KINO Movie App (Angular), Meet Event Finder, Pokedex, and Chat Demo App) with thumbnails and accessible modal previews. The Chat Demo App includes a dedicated video modal for playing the demo video.
-- Inline CSS and JS that were previously embedded in `work.html` have been extracted into `css/styles.css` and `js/site.js`; pages load the production stylesheet `css/style.production.css`.
-- Modal system provides keyboard handling (Escape to close) and focus management. Video modal supports play, pause, and fullscreen controls.
-- Responsive gallery layout: uses CSS Grid with `auto-fit` and `minmax()` to adapt across all screen sizes—from 1 column on mobile to 4 columns on XL screens (1400px+).
-
-Run locally (development)
--------------------------
-There is no build tool required to preview the site. Two easy options (PowerShell / Bash on Windows):
+- **Home Page (`index.html`)**: Introduction, professional summary, and a detailed skills grid (Backend, Frontend, Mobile, Additional Technologies).
+- **About Page (`html/about.html`)**: Professional profile, downloadable CV, consulting one-pager, and certifications.
+- **Work Page (`html/work.html`)**: Interactive carousel of project cards, each with live demo, source code, tech stack badges, and case study links. Projects include:
+  - REEL Movie App (React/Node.js, full stack)
+  - Meet Event Finder (React PWA)
+  - KINO Movie App (Angular)
+  - Chat Demo App (React Native)
+  - Pokedex (Vanilla JS)
+- **Case Study (`html/case-study.html`)**: In-depth technical and design writeup for the REEL Movie App.
+- **Contact Page (`html/contact.html`)**: Contact form (Formspree), direct email, and location info.
+- **Accessibility**: Semantic HTML, alt text, keyboard navigation, and optional tota11y accessibility helper (`js/tota11y.min.js`).
+- **Responsive Design**: Mobile-first layout, Bootstrap 5, and custom CSS for all screen sizes.
+- **Downloadable Resources**: CV, consulting one-pager, and certificates in `files/`.
 
 
-- Using Node + serve (recommended if Node is installed):
+## Project Structure
 
-	npx serve -s . -l 8000
+```text
+portfolio/
+├── index.html                # Home page
+├── README.md                 # Project documentation
+├── css/
+│   ├── styles.css            # Editable source stylesheet
+│   └── style.production.css  # Production-ready, autoprefixed CSS (output)
+├── files/                    # Downloadable PDFs (CV, one-pager, certificates)
+│   ├── KOROTKOV_Interim_Program_Director_en.pdf
+│   ├── one-pager.pdf
+│   └── cf-certificates.pdf
+├── html/
+│   ├── about.html            # About & resources
+│   ├── work.html             # Project portfolio
+│   ├── case-study.html       # REEL project case study
+│   └── contact.html          # Contact form
+├── img/                      # Images, screenshots, icons
+│   └── ...
+├── js/
+│   ├── site.js               # Site-wide JavaScript (modals, back-to-top, etc.)
+│   └── tota11y.min.js        # Accessibility developer tool (optional)
+├── .gitattributes            # Git settings
+├── styleint.config.js        # Stylelint configuration for CSS linting
+```
 
-	Then open http://localhost:8000/index.html
+## CSS Workflow
 
-Note: linting and accessibility checks were performed during development (examples: htmlhint, pa11y, Lighthouse).
+- All custom styles are in `css/styles.css` (edit this file).
+- Uses CSS variables for easy theming and Bootstrap 5 for layout and components.
+- For most use cases, no build step is required; you can edit `styles.css` directly.
+- For production or maximum browser compatibility, process `styles.css` with [PostCSS](https://postcss.org/) and [Autoprefixer](https://github.com/postcss/autoprefixer) (and optionally [cssnano](https://cssnano.co/)) to generate `style.production.css`.
+- **Recommended order for production:**
+   1. Edit `css/styles.css` (source of truth)
+   2. Run Stylelint to check for errors: `npx stylelint css/styles.css`
+   3. Run PostCSS with Autoprefixer: `npx postcss css/styles.css --use autoprefixer -o css/style.production.css`
+   4. (Optional) Minify with cssnano: `npx postcss css/style.production.css --use cssnano -o css/style.production.min.css`
+   5. Reference `css/style.production.css` in your HTML for deployment
+- Use [Stylelint](https://stylelint.io/) with the provided config (`styleint.config.js`) to ensure code quality and consistency.
 
-Editing the site
-----------------
-- To edit the project gallery, open `html/work.html` and update or add `<article class="project-card">` entries inside the `.gallery` container. Each card has:
-	- a thumbnail anchor with `data-full="img/…"` that opens the modal preview
-	- a title linked to the live demo
-	- a short description and an Objective paragraph
-	- Live demo / Source links and technology badges
-- Screenshots live in `img/`. Use reasonably-sized JPG/PNG files and consider adding `srcset` for responsive images.
 
-CSS workflow recommendation
---------------------------
-- Current setup: pages include the production CSS (`css/style.production.css`) for best browser compatibility. `css/styles.css` contains the more readable source rules and variables.
-- Recommended workflow (for automated builds): use PostCSS + Autoprefixer (and optional cssnano) to generate `style.production.css` from `styles.css`.
+## How to Run Locally or Publish
 
-Accessibility and validation
-----------------------------
-- Images have alt text and the modal toggles `aria-hidden`. The modal includes a focus trap and ESC handling.
-- For further improvements: add a proper focus trap library for robust keyboard trapping, and use `inert` (or set `aria-hidden` on the main content) when the modal is open to prevent screen reader confusion.
+No build step is required. You can:
+
+1. **Open `index.html` directly in your browser** (for local preview).
+2. **Serve with a static server** (recommended for full routing support):
+
+   ```sh
+   npx serve -s . -l 8000
+   ```
+   Then open [http://localhost:8000/index.html](http://localhost:8000/index.html)
+
+3. **Publish on GitHub Pages**:
+   - Push this repository to GitHub.
+   - In your repo settings, enable GitHub Pages (set source to the root or `/docs` folder).
+   - Your site will be available at `https://<username>.github.io/<repo>/`.
+
+## Editing & Customization
+
+- **Projects**: Edit `html/work.html` to add or update project cards.
+- **Skills/Content**: Update `index.html` and `about.html` for skills, profile, and downloadable resources.
+- **Styles**: Edit `css/styles.css` for custom styles, then build and use `css/style.production.css` in your HTML.
+- **JS**: Edit `js/site.js` for modal and UI logic.
+- **Images**: Place new images/screenshots in `img/`.
+- **PDFs**: Place new resources in `files/` and update links in `about.html`.
+
+
+## Accessibility & Linting
+
+- Semantic HTML5 structure for all pages
+- All images have descriptive `alt` text for screen readers
+- Modals are keyboard accessible (focus management, ESC to close, ARIA attributes)
+- Navigation is accessible via keyboard and screen readers
+- Uses [tota11y](https://khan.github.io/tota11y/) (`js/tota11y.min.js`) for accessibility checks
+- Color contrast and font sizes are chosen for readability
+- Forms use proper labels and validation
+- CSS is linted with [Stylelint](https://stylelint.io/) using `styleint.config.js`
+- For further improvements: consider adding a focus trap library for robust modal accessibility, and use `inert` or set `aria-hidden` on main content when modals are open to prevent screen reader confusion
+
+## License
+
+This project is for personal portfolio use. See individual project repos for their respective licenses.
 
 
 
